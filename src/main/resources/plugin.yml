@@ -1,0 +1,12 @@
+name: GodWeapons
+version: '1.0'
+main: me.godweapons.GodWeapons
+api-version: '26.3'
+commands:
+  godweapon:
+    description: Get a god weapon
+    usage: /godweapon <mace|spear> [player]
+    permission: godweapons.give
+permissions:
+  godweapons.give:
+    default: op

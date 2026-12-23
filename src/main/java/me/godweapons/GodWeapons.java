@@ -20,6 +20,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashMap;
 import java.util.List;
@@ -36,6 +38,15 @@ public class GodWeapons extends JavaPlugin implements Listener {
     public void onEnable() {
         key = new NamespacedKey(this, "type");
         getServer().getPluginManager().registerEvents(this, this);
+
+        // Speed V while holding the God Spear
+        getServer().getScheduler().runTaskTimer(this, () -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                if (isHolding(player, "spear")) {
+                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 30, 4));
+                }
+            }
+        }, 0L, 10L);
     }
 
     @Override
@@ -127,23 +138,3 @@ public class GodWeapons extends JavaPlugin implements Listener {
         }
     }
 }
-File 5: .github/workflows/build.yml
-name: Build
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.2.0'
-      - run: gradle build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GodWeapons
-          path: build/libs/*.jar
